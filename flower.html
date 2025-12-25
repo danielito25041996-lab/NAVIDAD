@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Árbol de Navidad</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  background: linear-gradient(to top, #00111f, #000);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  overflow:hidden;
+  font-family:"Poppins", sans-serif;
+}
+
+/* Texto */
+h1{
+  position:absolute;
+  top:20px;
+  width:100%;
+  text-align:center;
+  color:#fff;
+  font-weight:300;
+  z-index:1000;
+}
+
+/* Árbol */
+.tree{
+  position:relative;
+  width:300px;
+  height:460px;
+  margin-bottom:120px;
+}
+
+/* Capas */
+.layer{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%) scaleY(0);
+  transform-origin:bottom;
+  opacity:0;
+  animation: grow 1s forwards;
+}
+
+.layer1{ bottom:0; width:260px; height:120px; animation-delay:0s; }
+.layer2{ bottom:80px; width:220px; height:110px; animation-delay:0.8s; }
+.layer3{ bottom:150px; width:180px; height:100px; animation-delay:1.6s; }
+.layer4{ bottom:215px; width:140px; height:90px; animation-delay:2.4s; }
+
+.layer::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to bottom, #2ecc71, #0b3d1f);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* Tronco */
+.trunk{
+  position:absolute;
+  bottom:-60px;
+  left:50%;
+  transform:translateX(-50%) scaleY(0);
+  width:50px;
+  height:70px;
+  background:#5a2d0c;
+  border-radius:10px;
+  animation: grow 1s forwards;
+  animation-delay:0.2s;
+}
+
+/* ⭐ Estrella */
+.star{
+  position:absolute;
+  top:-45px;
+  left:50%;
+  transform:translateX(-50%) scale(0);
+  font-size:70px;
+  color:gold;
+  text-shadow:
+    0 0 15px gold,
+    0 0 30px gold,
+    0 0 45px #fff4a3;
+  animation: starPop 1s forwards, starGlow 2s infinite alternate;
+  animation-delay:3.2s;
+}
+
+/* Luces */
+.light{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  animation: blink 1.5s infinite alternate;
+}
+
+/* 🔔 Campanas */
+.bells{
+  position:absolute;
+  bottom:-80px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:20px;
+}
+
+.bell{
+  font-size:34px;
+  animation: swing 2s infinite ease-in-out;
+  transform-origin:top center;
+}
+
+/* ❄️ Nieve */
+.snow{
+  position:absolute;
+  top:-10px;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation: snowFall linear infinite;
+}
+
+/* 🎶 BOTÓN DE MÚSICA */
+#musicBtn{
+  position:absolute;
+  bottom:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg, gold, orange);
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* Animaciones */
+@keyframes grow{
+  to{ transform:translateX(-50%) scaleY(1); opacity:1; }
+}
+@keyframes starPop{
+  to{ transform:translateX(-50%) scale(1); }
+}
+@keyframes starGlow{
+  from{ text-shadow:0 0 15px gold; }
+  to{ text-shadow:0 0 45px gold, 0 0 60px #fff4a3; }
+}
+@keyframes blink{
+  from{ opacity:0.3; }
+  to{ opacity:1; box-shadow:0 0 10px currentColor; }
+}
+@keyframes snowFall{
+  to{ transform:translateY(100vh); opacity:0; }
+}
+@keyframes swing{
+  0%{ transform:rotate(0); }
+  25%{ transform:rotate(10deg); }
+  50%{ transform:rotate(0); }
+  75%{ transform:rotate(-10deg); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎄 ¡Feliz--Navidad!--Que-Dios-bendiga-tu-hogar-mi-hermanita: PAOLA C.G---DIOS--te-bendiga-mucho-a-ti-y-a-tu-familia-QUE-TODOS-TUS-DESEOS-Y_ANHELOS_SE_CUMPLAN❄️</h1>
+
+<!-- 🎶 Música -->
+<audio id="musica" src="navidad.m4a" loop></audio>
+
+<div class="tree" id="tree">
+  <div class="star">★</div>
+
+  <div class="layer layer4"></div>
+  <div class="layer layer3"></div>
+  <div class="layer layer2"></div>
+  <div class="layer layer1"></div>
+
+  <div class="trunk"></div>
+
+  <div class="bells">
+    <div class="bell">🔔</div>
+    <div class="bell">🔔</div>
+    <div class="bell">🔔</div>
+  </div>
+</div>
+
+<!-- 🎶 BOTÓN -->
+<button id="musicBtn">▶️ Reproducir música</button>
+
+<script>
+/* 🎶 Control de música */
+const musica = document.getElementById("musica");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.onclick = () => {
+  if(musica.paused){
+    musica.volume = 0.5;
+    musica.play();
+    musicBtn.textContent = "⏸️ Pausar música";
+  }else{
+    musica.pause();
+    musicBtn.textContent = "▶️ Reproducir música";
+  }
+};
+
+/* 💡 Luces */
+const tree = document.getElementById("tree");
+const colors = ["red","yellow","blue","pink","cyan"];
+
+for(let i=0;i<30;i++){
+  const light = document.createElement("div");
+  light.classList.add("light");
+  light.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+  light.style.color = light.style.backgroundColor;
+  light.style.left = Math.random()*260 + "px";
+  light.style.top = Math.random()*260 + "px";
+  light.style.animationDelay = Math.random()*2 + "s";
+  tree.appendChild(light);
+}
+
+/* ❄️ Nieve */
+function createSnow(){
+  const snow = document.createElement("div");
+  snow.classList.add("snow");
+  snow.style.left = Math.random()*100 + "vw";
+  snow.style.animationDuration = (4 + Math.random()*6) + "s";
+  document.body.appendChild(snow);
+  setTimeout(()=> snow.remove(), 10000);
+}
+setInterval(createSnow, 200);
+</script>
+
+</body>
+</html>
